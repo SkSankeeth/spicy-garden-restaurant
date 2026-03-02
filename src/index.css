@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-spice-50: #fff8f2;
+  --color-spice-100: #fdecd9;
+  --color-spice-200: #fbd6b2;
+  --color-spice-300: #f8bd8a;
+  --color-spice-400: #f2a05d;
+  --color-spice-500: #e47f33;
+  --color-spice-600: #cc641f;
+  --color-spice-700: #a94d1b;
+  --color-spice-800: #7f2f1a;
+  --color-spice-900: #541815;
+  --color-spice-950: #2d0c0b;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: var(--font-body);
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    color: var(--color-spice-100);
+    background-color: var(--color-spice-950);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    color: var(--color-spice-50);
+    background: color-mix(in srgb, var(--color-spice-500) 45%, black);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-6 py-16 sm:py-20 md:px-10 md:py-24;
+  }
+
+  .section-title {
+    @apply font-display text-3xl leading-[1.15] tracking-tight text-spice-50 sm:text-4xl md:text-5xl;
+  }
+
+  .section-kicker {
+    @apply mb-4 inline-block text-[11px] font-semibold tracking-[0.24em] text-spice-400 uppercase;
+  }
+
+  .section-lead {
+    @apply mt-6 max-w-2xl text-base text-spice-100/85 md:text-lg;
+  }
+}
